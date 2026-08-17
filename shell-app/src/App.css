@@ -1,0 +1,7 @@
+.card {
+  border: 4px dashed red;
+  padding: 3rem;
+  background: yellow;
+  color: green;
+  font-size: 2rem;
+}

@@ -2,11 +2,21 @@
 import { useState, lazy, Suspense } from 'react';
 import ErrorBoundary from './ErrorBoundary';
 
-function App() {
-  const [city, setCity] = useState('Chennai');
-  const WeatherWidget = lazy(
+const WeatherWidget = lazy(
     () => import ('weatherRemote/WeatherWidget')
   );
+
+const Coords = {
+    Chennai: { lat: 12.99, lon: 80.18 },
+    Mumbai: { lat: 19.07, lon: 72.87 },
+    Delhi: { lat: 28.61, lon: 77.20 },
+    Bengaluru: { lat: 12.97, lon: 77.59 },
+  };
+
+function App() {
+  const [city, setCity] = useState('Chennai');
+
+  const {lat, lon} = Coords[city];
 
   return (
     <div style={{ display: 'flex', minHeight: '100vh' }}>
@@ -22,13 +32,21 @@ function App() {
         <h1>Shell App</h1>
         <label>
           City:{' '}
-          <input value={city} onChange={(e) => setCity(e.target.value)} />
+          <select value={city} onChange={(e) => setCity(e.target.value)}>
+            {
+              Object.keys(Coords).map(
+                (c) => (
+                <option key = {c} value={c}>{c}</option>
+                )
+              )
+            }
+          </select>
         </label>
 
         <div style={{ marginTop: '1rem' }}>
           <ErrorBoundary fallback = {<p> Weather Service is unavilable, Kindly check later or reach out to support</p>}>
           <Suspense fallback = {<p>Loading Weather Widget .... Kindly Wait</p>}>
-          <WeatherWidget city = {city}/>
+          <WeatherWidget city = {city} lat = {lat} lon = {lon}/>
           </Suspense>
           </ErrorBoundary>
         </div>
